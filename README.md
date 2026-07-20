@@ -1,2 +1,2 @@
 # Restro-53-Transaction-Tracker
-Tracks the daily transaction of Restro 53
+Small project that tracks the daily transaction of Restro 53
