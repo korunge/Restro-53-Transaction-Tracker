@@ -9,14 +9,17 @@
   :root{
     --parchment:#FBF8F1;
     --parchment-dark:#F0EAD9;
-    --maroon:#6E2A2A;
-    --maroon-deep:#4E1D1D;
-    --gold:#C9A227;
+    --maroon:#E63946;
+    --maroon-deep:#C1121F;
+    --gold:#FFB703;
     --ink:#2B2118;
-    --sage:#52734D;
-    --rust:#B5533C;
-    --olive:#7C8B57;
+    --sage:#2A9D8F;
+    --rust:#F4A261;
+    --olive:#264653;
     --paper-edge:#D8CBA8;
+    --violet:#9B5DE5;
+    --pink:#F15BB5;
+    --cyan:#00BBF9;
   }
   *{box-sizing:border-box;}
   body{
@@ -101,14 +104,45 @@
   .donut{
     width:112px;height:112px;border-radius:50%;position:relative;
     margin:0 auto 10px;
+    box-shadow:0 8px 16px rgba(0,0,0,0.15), 0 4px 8px rgba(0,0,0,0.1);
+    transform:perspective(500px) rotateX(10deg);
+    transition:transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .donut:hover{
+    transform:perspective(500px) rotateX(5deg) scale(1.02);
+    box-shadow:0 12px 24px rgba(0,0,0,0.2), 0 6px 12px rgba(0,0,0,0.15);
+  }
+  .donut-svg{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+  }
+  .donut-segment:hover{
+    opacity:0.8;
+    transform:scale(1.05);
+    transform-origin:center;
   }
   .donut-hole{
     position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
     width:66px;height:66px;background:#FFFDF8;border-radius:50%;
     display:flex;align-items:center;justify-content:center;flex-direction:column;
-    box-shadow:inset 0 0 0 1px var(--paper-edge);
+    box-shadow:inset 0 0 0 1px var(--paper-edge), inset 0 4px 8px rgba(0,0,0,0.1);
   }
   .donut-hole .pct{font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--maroon-deep);line-height:1;}
+  .donut-large{
+    width:160px;height:160px;
+    box-shadow:0 12px 24px rgba(0,0,0,0.2), 0 6px 12px rgba(0,0,0,0.15);
+  }
+  .donut-hole-large{
+    width:100px;height:100px;
+    box-shadow:inset 0 0 0 1px var(--paper-edge), inset 0 6px 12px rgba(0,0,0,0.12);
+  }
+  .pct-large{
+    font-size:24px;
+  }
+  .pie-block-large{
+    flex:2;
+  }
   .donut-hole .pct-label{font-size:8px;color:#8a7d64;text-transform:uppercase;letter-spacing:.5px;margin-top:1px;}
   .pie-title{font-size:11px;font-weight:600;color:#5c5241;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
   .pie-legend{font-size:11.5px;color:#5c5241;text-align:left;display:inline-block;}
@@ -155,6 +189,151 @@
   .empty-state .big{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--maroon-deep);margin-bottom:6px;}
 
   footer.note{text-align:center;font-size:11px;color:#9a8f78;margin-top:10px;}
+  .segment-detail{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    z-index:1000;
+    display:none;
+    background:var(--parchment);
+    border-radius:16px;
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    min-width:280px;
+  }
+  .detail-content{
+    overflow:hidden;
+  }
+  .detail-header{
+    padding:16px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:white;
+  }
+  .detail-label{
+    font-weight:600;
+    font-size:16px;
+  }
+  .detail-close{
+    cursor:pointer;
+    font-size:20px;
+    opacity:0.8;
+    transition:opacity 0.2s;
+  }
+  .detail-close:hover{
+    opacity:1;
+  }
+  .detail-body{
+    padding:20px;
+  }
+  .detail-row{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    border-bottom:1px solid var(--paper-edge);
+  }
+  .detail-row:last-child{
+    border-bottom:none;
+  }
+  .detail-row span:first-child{
+    color:#8a7d64;
+  }
+  .detail-row span:last-child{
+    font-weight:600;
+    color:var(--ink);
+  }
+
+  /* Mobile Responsive Design */
+  @media (max-width: 480px) {
+    .app{padding:16px 12px 60px;}
+    header.top .brand .name{font-size:26px;}
+    header.top .brand .logo{width:38px;height:38px;}
+    nav.tabs{gap:4px;padding:3px;border-radius:12px;}
+    nav.tabs button{padding:10px 6px;font-size:11.5px;border-radius:9px;}
+    .card{padding:14px;border-radius:12px;}
+    .card h2{font-size:16px;}
+    .receipt{padding:18px 16px 14px;}
+    .receipt .r-title{font-size:18px;}
+    .receipt .r-row{font-size:12.5px;padding:4px 0;}
+    .grid2{grid-template-columns:1fr;gap:10px;}
+    .stat{padding:10px 12px;}
+    .stat .val{font-size:20px;}
+    .row2{grid-template-columns:1fr;gap:10px;}
+    form .field{margin-bottom:11px;}
+    form input,form select{padding:12px 14px;font-size:16px; /* Prevents zoom on iOS */}
+    button.primary{padding:14px;font-size:15px;}
+    table{font-size:11.5px;}
+    th,td{padding:6px 3px;}
+    .pies{flex-direction:column;gap:10px;}
+    .donut{width:100px;height:100px;}
+    .donut-hole{width:58px;height:58px;}
+    .donut-hole .pct{font-size:14px;}
+    .donut-large{width:140px;height:140px;}
+    .donut-hole-large{width:85px;height:85px;}
+    .pct-large{font-size:20px;}
+    .pie-block-large{flex:1;}
+    .bars{height:90px;}
+    .bar-col .bl{font-size:8px;}
+  }
+
+  @media (max-width: 360px) {
+    header.top .brand .name{font-size:22px;}
+    nav.tabs button{font-size:10.5px;padding:8px 4px;}
+    .receipt .r-title{font-size:16px;}
+    .receipt .r-row{font-size:11.5px;}
+  }
+
+  /* Touch-friendly improvements */
+  @media (hover: none) and (pointer: coarse) {
+    button.primary, button.ghost, nav.tabs button{
+      min-height:44px; /* iOS touch target minimum */
+    }
+    form input,form select{min-height:44px;}
+  }
+
+  /* Modern UI enhancements */
+  .card{
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 4px 20px rgba(78,29,29,0.08);
+  }
+
+  button.primary{
+    transition:all 0.2s ease;
+    box-shadow:0 2px 8px rgba(78,29,29,0.2);
+  }
+  button.primary:hover{
+    background:var(--maroon);
+    box-shadow:0 4px 12px rgba(78,29,29,0.3);
+  }
+  button.primary:active{
+    transform:scale(0.97);
+  }
+
+  nav.tabs button{
+    transition:all 0.2s ease;
+  }
+  nav.tabs button:hover:not(.active){
+    background:rgba(78,29,29,0.05);
+  }
+
+  form input:focus,form select:focus{
+    box-shadow:0 0 0 3px rgba(201,162,39,0.2);
+  }
+
+  /* Smooth scrolling */
+  html{
+    scroll-behavior:smooth;
+  }
+
+  /* Better focus states for accessibility */
+  button:focus-visible, nav.tabs button:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:2px;
+  }
 </style>
 </head>
 <body>
@@ -213,12 +392,13 @@ function priorClosing(dateStr){
   return prior ? prior.closing : settings.startingOpening;
 }
 
-function computeEntry({date, cashSales, qrSales, cashExpense, qrExpense, actual}){
+function computeEntry({date, cashSales, qrSales, cashExpense, qrExpense, actual, creditGiven, creditReceived}){
   const opening = priorClosing(date);
   const expected = opening + cashSales - cashExpense; // physical till: QR doesn't move cash
   const variance = actual - expected;
   const closing = actual;
-  return {date, cashSales, qrSales, cashExpense, qrExpense, opening, expected, actual, variance, closing};
+  const netCredit = (creditGiven || 0) - (creditReceived || 0);
+  return {date, cashSales, qrSales, cashExpense, qrExpense, opening, expected, actual, variance, closing, creditGiven: creditGiven || 0, creditReceived: creditReceived || 0, netCredit};
 }
 
 function switchTab(name){
@@ -266,8 +446,13 @@ function renderDashboard(){
         <div class="r-row"><span>Opening Balance</span><span>${fmt(t.opening)}</span></div>
         <div class="r-row"><span>Cash Sales</span><span>${fmt(t.cashSales)}</span></div>
         <div class="r-row"><span>QR / Digital Sales</span><span>${fmt(t.qrSales)}</span></div>
+        <div class="r-row"><span>Total Sales</span><span>${fmt(t.cashSales + t.qrSales)}</span></div>
         <div class="r-row"><span>Cash Expenses</span><span>-${fmt(t.cashExpense)}</span></div>
         <div class="r-row"><span>QR Expenses</span><span>-${fmt(t.qrExpense)}</span></div>
+        <div class="r-row"><span>Total Expenses</span><span>-${fmt(t.cashExpense + t.qrExpense)}</span></div>
+        ${t.creditGiven ? `<div class="r-row"><span>Credit Given</span><span>-${fmt(t.creditGiven)}</span></div>` : ''}
+        ${t.creditReceived ? `<div class="r-row"><span>Credit Received</span><span>+${fmt(t.creditReceived)}</span></div>` : ''}
+        ${t.netCredit !== 0 ? `<div class="r-row"><span>Net Credit</span><span class="${t.netCredit > 0 ? 'shortage' : 'surplus'}">${fmt(Math.abs(t.netCredit))}</span></div>` : ''}
         <div class="r-row"><span>Expected Cash</span><span>${fmt(t.expected)}</span></div>
         <div class="r-row"><span>Actual Cash Counted</span><span>${fmt(t.actual)}</span></div>
         <div class="r-row total ${vClass}"><span>${vLabel}</span><span>${fmt(Math.abs(t.variance))}</span></div>
@@ -287,21 +472,96 @@ function renderDashboard(){
         <div class="val">${fmt(mt.netCash)}</div>
       </div>
     </div>
-    ${renderChart()}
   `;
 }
 
-function donut(pairs){
-  // pairs: [{value, color}] -> returns conic-gradient string and total
+function donut(pairs, id){
+  // pairs: [{value, color, label}] -> returns SVG string and total
   const total = pairs.reduce((a,p)=>a+p.value,0) || 1;
   let acc = 0;
-  const stops = pairs.map(p=>{
+  const segments = pairs.map((p, i) => {
     const start = (acc/total)*100;
     acc += p.value;
     const end = (acc/total)*100;
-    return `${p.color} ${start}% ${end}%`;
-  }).join(', ');
-  return { gradient: `conic-gradient(${stops})`, total: acc };
+    const startAngle = (start/100)*360 - 90;
+    const endAngle = (end/100)*360 - 90;
+    
+    const radius = 50;
+    const innerRadius = 30;
+    const x1 = 50 + radius * Math.cos(startAngle * Math.PI / 180);
+    const y1 = 50 + radius * Math.sin(startAngle * Math.PI / 180);
+    const x2 = 50 + radius * Math.cos(endAngle * Math.PI / 180);
+    const y2 = 50 + radius * Math.sin(endAngle * Math.PI / 180);
+    const x3 = 50 + innerRadius * Math.cos(endAngle * Math.PI / 180);
+    const y3 = 50 + innerRadius * Math.sin(endAngle * Math.PI / 180);
+    const x4 = 50 + innerRadius * Math.cos(startAngle * Math.PI / 180);
+    const y4 = 50 + innerRadius * Math.sin(startAngle * Math.PI / 180);
+    
+    const largeArc = (endAngle - startAngle) > 180 ? 1 : 0;
+    const path = `M ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2} L ${x3} ${y3} A ${innerRadius} ${innerRadius} 0 ${largeArc} 0 ${x4} ${y4} Z`;
+    
+    return {
+      path,
+      color: p.color,
+      value: p.value,
+      label: p.label || `Segment ${i+1}`,
+      percentage: ((p.value/total)*100).toFixed(1)
+    };
+  });
+  
+  const svg = `<svg viewBox="0 0 100 100" class="donut-svg" data-id="${id}">
+    ${segments.map((s, i) => `<path d="${s.path}" fill="${s.color}" stroke="#FFFDF8" stroke-width="0.5" 
+      class="donut-segment" data-value="${s.value}" data-label="${s.label}" data-percentage="${s.percentage}" data-color="${s.color}"
+      style="cursor:pointer;transition:opacity 0.2s;" onclick="showSegmentDetail(this)" onmouseenter="highlightSegment(this)" onmouseleave="unhighlightSegment(this)"/>`).join('')}
+  </svg>`;
+  
+  return { svg, total, segments };
+}
+
+function showSegmentDetail(segment){
+  const value = parseFloat(segment.dataset.value);
+  const label = segment.dataset.label;
+  const percentage = segment.dataset.percentage;
+  const color = segment.dataset.color;
+  
+  const detail = document.getElementById('segmentDetail');
+  if(!detail){
+    const div = document.createElement('div');
+    div.id = 'segmentDetail';
+    div.className = 'segment-detail';
+    document.body.appendChild(div);
+  }
+  
+  const detailEl = document.getElementById('segmentDetail');
+  detailEl.innerHTML = `
+    <div class="detail-content">
+      <div class="detail-header" style="background:${color}">
+        <span class="detail-label">${label}</span>
+        <span class="detail-close" onclick="closeSegmentDetail()">✕</span>
+      </div>
+      <div class="detail-body">
+        <div class="detail-row"><span>Amount:</span><span>${fmt(value)}</span></div>
+        <div class="detail-row"><span>Percentage:</span><span>${percentage}%</span></div>
+      </div>
+    </div>
+  `;
+  detailEl.style.display = 'flex';
+}
+
+function highlightSegment(segment){
+  segment.style.opacity = '0.8';
+  segment.style.transform = 'scale(1.05)';
+  segment.style.transformOrigin = 'center';
+}
+
+function unhighlightSegment(segment){
+  segment.style.opacity = '1';
+  segment.style.transform = 'scale(1)';
+}
+
+function closeSegmentDetail(){
+  const detail = document.getElementById('segmentDetail');
+  if(detail) detail.style.display = 'none';
 }
 
 function renderMonthPies(mt){
@@ -314,19 +574,40 @@ function renderMonthPies(mt){
   const expPct = expTotal>0 ? Math.round((mt.cashExpense/expTotal)*100) : 0;
 
   const salesDonut = donut([
-    {value:mt.cashSales, color:'var(--maroon)'},
-    {value:mt.qrSales, color:'var(--gold)'}
-  ]);
+    {value:mt.cashSales, color:'var(--maroon)', label:'Cash Sales'},
+    {value:mt.qrSales, color:'var(--gold)', label:'QR Sales'}
+  ], 'sales');
   const expDonut = donut([
-    {value:mt.cashExpense, color:'var(--rust)'},
-    {value:mt.qrExpense, color:'var(--olive)'}
-  ]);
+    {value:mt.cashExpense, color:'var(--rust)', label:'Cash Expenses'},
+    {value:mt.qrExpense, color:'var(--olive)', label:'QR Expenses'}
+  ], 'expense');
+  const totalDonut = donut([
+    {value:mt.cashSales, color:'var(--maroon)', label:'Cash Sales'},
+    {value:mt.qrSales, color:'var(--gold)', label:'QR Sales'},
+    {value:mt.cashExpense, color:'var(--rust)', label:'Cash Expenses'},
+    {value:mt.qrExpense, color:'var(--olive)', label:'QR Expenses'}
+  ], 'total');
+  const grandTotal = salesTotal + expTotal;
 
   return `
     <div class="pies">
+      <div class="pie-block pie-block-large">
+        <div class="pie-title">Overall Mix</div>
+        <div class="donut donut-large">
+          ${grandTotal>0?totalDonut.svg:''}
+          <div class="donut-hole donut-hole-large"><div class="pct pct-large">${fmt(grandTotal)}</div><div class="pct-label">Total</div></div>
+        </div>
+        <div class="pie-legend">
+          <div><span class="lbl"><span class="dot" style="background:var(--maroon);"></span>Cash Sales</span><span>${fmt(mt.cashSales)}</span></div>
+          <div><span class="lbl"><span class="dot" style="background:var(--gold);"></span>QR Sales</span><span>${fmt(mt.qrSales)}</span></div>
+          <div><span class="lbl"><span class="dot" style="background:var(--rust);"></span>Cash Exp</span><span>${fmt(mt.cashExpense)}</span></div>
+          <div><span class="lbl"><span class="dot" style="background:var(--olive);"></span>QR Exp</span><span>${fmt(mt.qrExpense)}</span></div>
+        </div>
+      </div>
       <div class="pie-block">
         <div class="pie-title">Sales Mix</div>
-        <div class="donut" style="background:${salesTotal>0?salesDonut.gradient:'var(--parchment-dark)'};">
+        <div class="donut">
+          ${salesTotal>0?salesDonut.svg:''}
           <div class="donut-hole"><div class="pct">${fmt(salesTotal)}</div><div class="pct-label">Total</div></div>
         </div>
         <div class="pie-legend">
@@ -336,7 +617,8 @@ function renderMonthPies(mt){
       </div>
       <div class="pie-block">
         <div class="pie-title">Expense Mix</div>
-        <div class="donut" style="background:${expTotal>0?expDonut.gradient:'var(--parchment-dark)'};">
+        <div class="donut">
+          ${expTotal>0?expDonut.svg:''}
           <div class="donut-hole"><div class="pct">${fmt(expTotal)}</div><div class="pct-label">Total</div></div>
         </div>
         <div class="pie-legend">
@@ -387,12 +669,18 @@ function renderEntryTab(){
           <input type="date" id="f_date" value="${existing?existing.date:todayStr()}">
         </div>
         <div class="row2">
-          <div class="field"><label>Cash Sales</label><input type="number" step="0.01" id="f_cashSales" value="${existing?existing.cashSales:''}" placeholder="0"></div>
+          <div class="field"><label>Total Sales</label><input type="number" step="0.01" id="f_totalSales" value="${existing?(existing.cashSales + existing.qrSales):''}" placeholder="0"></div>
           <div class="field"><label>QR / Digital Sales</label><input type="number" step="0.01" id="f_qrSales" value="${existing?existing.qrSales:''}" placeholder="0"></div>
         </div>
+        <div class="field"><label>Cash Sales (calculated)</label><input type="text" id="f_cashSalesDisplay" readonly style="background: #f0f0f0;" value=""></div>
         <div class="row2">
-          <div class="field"><label>Cash Expenses</label><input type="number" step="0.01" id="f_cashExpense" value="${existing?existing.cashExpense:''}" placeholder="0"></div>
+          <div class="field"><label>Total Expenses</label><input type="number" step="0.01" id="f_totalExpense" value="${existing?(existing.cashExpense + existing.qrExpense):''}" placeholder="0"></div>
           <div class="field"><label>QR Expenses</label><input type="number" step="0.01" id="f_qrExpense" value="${existing?existing.qrExpense:''}" placeholder="0"></div>
+        </div>
+        <div class="field"><label>Cash Expenses (calculated)</label><input type="text" id="f_cashExpenseDisplay" readonly style="background: #f0f0f0;" value=""></div>
+        <div class="row2">
+          <div class="field"><label>Credit Given</label><input type="number" step="0.01" id="f_creditGiven" value="${existing?existing.creditGiven:''}" placeholder="0"></div>
+          <div class="field"><label>Credit Received (Payment)</label><input type="number" step="0.01" id="f_creditReceived" value="${existing?existing.creditReceived:''}" placeholder="0"></div>
         </div>
         <div class="field"><label>Actual Cash Counted (till)</label><input type="number" step="0.01" id="f_actual" placeholder="0" value="${existing?existing.actual:''}"></div>
         <div id="livePreview" class="preview"></div>
@@ -400,15 +688,21 @@ function renderEntryTab(){
       </form>
     </div>
   `;
-  const inputs = ['f_date','f_cashSales','f_qrSales','f_cashExpense','f_qrExpense','f_actual'];
+  const inputs = ['f_date','f_totalSales','f_qrSales','f_totalExpense','f_qrExpense','f_creditGiven','f_creditReceived','f_actual'];
   const preview = () => {
     const date = $('f_date').value || todayStr();
-    const cashSales = parseFloat($('f_cashSales').value)||0;
+    const totalSales = parseFloat($('f_totalSales').value)||0;
     const qrSales = parseFloat($('f_qrSales').value)||0;
-    const cashExpense = parseFloat($('f_cashExpense').value)||0;
+    const cashSales = totalSales - qrSales;
+    const totalExpense = parseFloat($('f_totalExpense').value)||0;
     const qrExpense = parseFloat($('f_qrExpense').value)||0;
+    const cashExpense = totalExpense - qrExpense;
+    const creditGiven = parseFloat($('f_creditGiven').value)||0;
+    const creditReceived = parseFloat($('f_creditReceived').value)||0;
     const actual = parseFloat($('f_actual').value)||0;
-    const c = computeEntry({date,cashSales,qrSales,cashExpense,qrExpense,actual});
+    $('f_cashSalesDisplay').value = fmt(cashSales);
+    $('f_cashExpenseDisplay').value = fmt(cashExpense);
+    const c = computeEntry({date,cashSales,qrSales,cashExpense,qrExpense,actual,creditGiven,creditReceived});
     const vClass = c.variance>=0?'surplus':'shortage';
     const vLabel = c.variance>=0?'Surplus':'Shortage';
     $('livePreview').innerHTML = `
@@ -423,12 +717,16 @@ function renderEntryTab(){
   $('entryForm').addEventListener('submit', async (ev)=>{
     ev.preventDefault();
     const date = $('f_date').value || todayStr();
-    const cashSales = parseFloat($('f_cashSales').value)||0;
+    const totalSales = parseFloat($('f_totalSales').value)||0;
     const qrSales = parseFloat($('f_qrSales').value)||0;
-    const cashExpense = parseFloat($('f_cashExpense').value)||0;
+    const cashSales = totalSales - qrSales;
+    const totalExpense = parseFloat($('f_totalExpense').value)||0;
     const qrExpense = parseFloat($('f_qrExpense').value)||0;
+    const cashExpense = totalExpense - qrExpense;
+    const creditGiven = parseFloat($('f_creditGiven').value)||0;
+    const creditReceived = parseFloat($('f_creditReceived').value)||0;
     const actual = parseFloat($('f_actual').value)||0;
-    const computed = computeEntry({date,cashSales,qrSales,cashExpense,qrExpense,actual});
+    const computed = computeEntry({date,cashSales,qrSales,cashExpense,qrExpense,actual,creditGiven,creditReceived});
     entries = entries.filter(e=>e.date!==date);
     entries.push(computed);
     entries.sort((a,b)=>a.date.localeCompare(b.date));
@@ -451,28 +749,56 @@ function renderLedgerTab(){
       <td>${fmt(e.cashSales+e.qrSales)}</td>
       <td>${fmt(e.cashExpense+e.qrExpense)}</td>
       <td class="${vClass}">${vSign}${fmt(Math.abs(e.variance))}</td>
-      <td><button class="del-btn" onclick="deleteEntry('${e.date}')">✕</button></td>
+      <td>${e.netCredit !== 0 ? fmt(e.netCredit) : '-'}</td>
     </tr>`;
   }).join('');
   el.innerHTML = `
     <div class="card">
       <h2>Ledger</h2>
       <table>
-        <thead><tr><th>Date</th><th>Sales</th><th>Expenses</th><th>Variance</th><th></th></tr></thead>
+        <thead><tr><th>Date</th><th>Sales</th><th>Expenses</th><th>Variance</th><th>Net Credit</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </div>
   `;
 }
 async function deleteEntry(date){
-  entries = entries.filter(e=>e.date!==date);
-  await saveEntries();
-  renderLedgerTab();
-  renderDashboard();
+  if(confirm('Are you sure you want to delete this entry?')){
+    entries = entries.filter(e=>e.date!==date);
+    await saveEntries();
+    renderLedgerTab();
+    renderDashboard();
+  }
+}
+
+function downloadMonthlyLedger(){
+  const currentMonth = new Date().toISOString().slice(0, 7);
+  const monthEntries = entries.filter(e => e.date.startsWith(currentMonth));
+  
+  if(monthEntries.length === 0){
+    alert('No entries for this month yet.');
+    return;
+  }
+  
+  let csv = 'Date,Total Sales,Cash Sales,QR Sales,Total Expenses,Cash Expenses,QR Expenses,Credit Given,Credit Received,Net Credit,Opening,Expected,Actual,Variance,Closing\n';
+  monthEntries.sort((a,b) => a.date.localeCompare(b.date)).forEach(e => {
+    csv += `${e.date},${e.cashSales+e.qrSales},${e.cashSales},${e.qrSales},${e.cashExpense+e.qrExpense},${e.cashExpense},${e.qrExpense},${e.creditGiven},${e.creditReceived},${e.netCredit},${e.opening},${e.expected},${e.actual},${e.variance},${e.closing}\n`;
+  });
+  
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `ledger_${currentMonth}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
 
 function renderSettingsTab(){
   const el = $('tab-settings');
+  const dateOptions = entries.map(e => `<option value="${e.date}">${e.date}</option>`).join('');
   el.innerHTML = `
     <div class="card">
       <h2>Settings</h2>
@@ -485,6 +811,18 @@ function renderSettingsTab(){
         <button type="submit" class="primary">Save Settings</button>
       </form>
     </div>
+    <div class="card">
+      <h2>Data Management</h2>
+      <div class="field">
+        <label>Delete Entry by Date</label>
+        <select id="deleteDateSelect">
+          <option value="">Select a date...</option>
+          ${dateOptions}
+        </select>
+      </div>
+      <button class="primary" onclick="deleteSelectedEntry()" style="background:var(--rust);margin-top:10px;">Delete Selected Entry</button>
+      <button class="primary" onclick="downloadMonthlyLedger()" style="margin-top:15px;">Download Monthly Ledger</button>
+    </div>
   `;
   $('settingsForm').addEventListener('submit', async (ev)=>{
     ev.preventDefault();
@@ -495,6 +833,22 @@ function renderSettingsTab(){
     render();
     switchTab('dashboard');
   });
+}
+
+function deleteSelectedEntry(){
+  const date = $('deleteDateSelect').value;
+  if(!date){
+    alert('Please select a date to delete.');
+    return;
+  }
+  if(confirm(`Are you sure you want to delete the entry for ${date}?`)){
+    entries = entries.filter(e=>e.date!==date);
+    saveEntries();
+    renderSettingsTab();
+    renderLedgerTab();
+    renderDashboard();
+    alert('Entry deleted successfully.');
+  }
 }
 
 loadData();
